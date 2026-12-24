@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Riyya Shoukath KC</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="info-page">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="hello-world.html">Hello</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+  <main class="info-card">
+    <div class="kicker">✦ Get in touch</div>
+    <h1>Contact</h1>
+    <p>Write a message below. The button opens your email app with a draft so you can add the recipient and send it.</p>
+    <form class="contact-form" id="contact-form">
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" required></textarea>
+      <button type="submit">Open email draft</button>
+    </form>
+  </main>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const message = document.getElementById('message').value;
+      const body = message + '\n\nFrom: ' + name;
+      window.location.href = 'mailto:?subject=' + encodeURIComponent('Website message') + '&body=' + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
